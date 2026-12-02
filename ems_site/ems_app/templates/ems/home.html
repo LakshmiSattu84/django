@@ -1,0 +1,22 @@
+{% extends 'ems/base.html' %}
+
+{% block content %}
+{% for employee in employees %}
+<div class="col-md-4">
+    <div class="card mb-3">
+        <div class="card-header">
+            <h3 class="card-title">
+                <a href="{% url 'employee_detail' employee.id %}">
+                    {{ employee.first_name | capfirst }} {{ employee.last_name | capfirst }}
+                </a>
+            </h3>
+        </div>
+        <div class="card-body">
+
+            <p class="card-text">{{ employee.email_id }}</p>
+        </div>
+    </div>
+</div>
+
+{% endfor %}
+{% endblock content %}

@@ -1,0 +1,23 @@
+{% extends 'ems/base.html' %}
+{% block content %}
+<div>
+    <h3>{{ employee.first_name | capfirst }} {{ employee.last_name | capfirst }}</h3>
+    <p>Email: {{ employee.email_id }}</p>
+    <p>DOB: {{ employee.dob }}</p>
+    <p>Address: {{ employee.address }}</p>
+    <p>Date of Joining: {{ employee.date_joined }}</p>
+    <p>
+        {% if employee.jobs.all %}
+        Jobs:
+    <ul>
+        {% for job in employee.jobs.all %}
+        <li>{{ job.name }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    No jobs assigned.
+    {% endif %}
+    </p>
+</div>
+
+{% endblock content %}
